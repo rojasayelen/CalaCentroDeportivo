@@ -1,21 +1,28 @@
-﻿using CentroDeportivo1E.Models;
+﻿//llamado a los modulos models y services
+
+using CentroDeportivo1E.Models;
 using CentroDeportivo1E.Services;
 
+
+//Espacio de trabajo
 namespace CentroDeportivo1E.Forms
 {
+
     public partial class FormAltaActividades : Form
     {
+        //variable del tipo ActividadService de solo lectura para almacenar una nueva actividad
         private readonly ActividadService actividadService;
 
+        //constructor de FormaltaActividades
         public FormAltaActividades()
         {
-            InitializeComponent();
-            actividadService = new ActividadService();
+            InitializeComponent(); 
+            actividadService = new ActividadService(); //instanciacion
         }
 
         private void FormAltaActividades_Load(object sender, EventArgs e)
         {
-            cargarDatagridActividades();
+            cargarDatagridActividades(); //se llama al metodo cargarDatagridActividades para mostrarlas
         }
 
         private void btnAgregarActividad_Click(object sender, EventArgs e)
@@ -39,11 +46,15 @@ namespace CentroDeportivo1E.Forms
                     Precio = precio
                 };
 
+                //se llama al metodo InsertarActividad para insertarla en la BBDD
                 actividadService.InsertarActividad(nuevaActividad);
 
                 MessageBox.Show("Actividad agregada correctamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                
+                //recarga del datragrid
                 cargarDatagridActividades();
 
+                //se limpian los espacios para seguir cargando datos
                 txtDescripcionActividad.Text = "";
                 txtIngresoValor.Text = "";
             }
@@ -101,6 +112,16 @@ namespace CentroDeportivo1E.Forms
         private void btnCancelar_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void txtDescripcionActividad_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtIngresoValor_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
